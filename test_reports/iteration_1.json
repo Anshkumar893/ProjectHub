@@ -1,0 +1,32 @@
+{
+  "summary": "First-finish smoke testing for ProjectHub MVP. Verified critical backend APIs (auth/me, projects CRUD, milestones, AI project-summary) and the primary UI flows (Landing, Dashboard, Explore, Project Detail) end-to-end using a mongosh-created test session. All core flows working. Landing renders with the intended dark + cyan/neon-pink theme; project detail displays status badge, tech tags, progress bar, milestone, and AI Roadmap CTA correctly.",
+  "tested_scope": ["frontend", "backend", "auth", "integration"],
+  "passed": [
+    "GET /api/projects returns 200",
+    "GET /api/auth/me with Bearer session token returns user profile (200)",
+    "POST /api/projects creates project (200) using valid ProjectStatus enum (e.g. BACKEND)",
+    "POST /api/projects/{id}/milestones creates milestone (200)",
+    "POST /api/ai/project-summary returns real LLM-generated summary via GPT-5.2 (200)",
+    "GET /api/projects?search=... returns filtered project list (200)",
+    "Landing page loads with dark theme, cyan headline, Sign In with Google, Start Building / Explore Projects CTAs",
+    "Session cookie auth: /dashboard loads with 'Welcome back, Test', quick-action cards (New Project, Explore, Bookmarks), Latest Projects list including created test project",
+    "/explore renders search bar, All Statuses filter, and '1 project found' with card showing BACKEND badge + React/FastAPI tags + progress bar",
+    "/projects/{id} renders project title, status badge, category, owner, tech tags, Overall Progress, Development Timeline w/ Post Update, Milestones with MVP Complete item, AI Roadmap Generate CTA",
+    "No client-side error elements detected on dashboard or project detail pages"
+  ],
+  "failed": [
+    {
+      "area": "auth_testing.md documentation",
+      "issue": "Playbook example uses status: 'DEVELOPMENT' which is not a valid ProjectStatus enum. Valid values are IDEA, PLANNING, RESEARCH, DESIGN, BACKEND, FRONTEND, INTEGRATION, TESTING, DEPLOYMENT, MAINTENANCE, COMPLETED, ARCHIVED. Following the playbook verbatim returns 422.",
+      "evidence": "POST /api/projects with status=DEVELOPMENT -> 422 pydantic enum error. Same payload with status=BACKEND -> 200.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "Optionally update /app/auth_testing.md example payload to use a valid ProjectStatus enum (e.g. BACKEND) to avoid confusion for future testers. No app-code changes needed."
+  ],
+  "success_rate": {"backend": "100% (6/6 critical endpoints)", "frontend": "100% (4/4 pages verified)"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "test_credentials": "Created via mongosh per /app/auth_testing.md. user_id=test-user-1785145760195, session_token=test_session_1785145760195. /app/memory/test_credentials.md present and adequate (OAuth-based; documents mongosh session bootstrap)."
+}

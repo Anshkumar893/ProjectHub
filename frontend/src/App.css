@@ -1,34 +1,71 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Reset */
+.App {
+  min-height: 100vh;
+  background: #070709;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Prevent centered text alignment */
+.App {
+  text-align: left;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.App-link {
-    color: #61dafb;
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+/* Status badges */
+.status-badge {
+  @apply inline-flex items-center px-3 py-1 text-xs tracking-[0.2em] uppercase font-bold rounded-sm;
+}
+
+.status-IDEA { background: rgba(255, 215, 0, 0.15); color: #FFD700; }
+.status-PLANNING { background: rgba(0, 229, 255, 0.15); color: #00E5FF; }
+.status-RESEARCH { background: rgba(138, 43, 226, 0.15); color: #8A2BE2; }
+.status-DESIGN { background: rgba(255, 0, 127, 0.15); color: #FF007F; }
+.status-BACKEND { background: rgba(0, 255, 102, 0.15); color: #00FF66; }
+.status-FRONTEND { background: rgba(0, 191, 255, 0.15); color: #00BFFF; }
+.status-INTEGRATION { background: rgba(255, 140, 0, 0.15); color: #FF8C00; }
+.status-TESTING { background: rgba(255, 69, 0, 0.15); color: #FF4500; }
+.status-DEPLOYMENT { background: rgba(50, 205, 50, 0.15); color: #32CD32; }
+.status-MAINTENANCE { background: rgba(135, 206, 250, 0.15); color: #87CEFA; }
+.status-COMPLETED { background: rgba(0, 255, 102, 0.2); color: #00FF66; }
+.status-ARCHIVED { background: rgba(128, 128, 128, 0.15); color: #808080; }
+
+/* Milestone status */
+.milestone-PENDING .milestone-circle {
+  @apply border-2 border-white/30 bg-transparent;
+}
+
+.milestone-IN_PROGRESS .milestone-circle {
+  @apply border-2 border-[#00E5FF] bg-[#00E5FF]/20;
+}
+
+.milestone-COMPLETED .milestone-circle {
+  @apply bg-[#00FF66] border-2 border-[#00FF66];
+}
+
+/* Grain texture overlay */
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.5;
 }

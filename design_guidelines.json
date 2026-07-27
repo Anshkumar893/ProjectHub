@@ -1,0 +1,122 @@
+{
+  "project_name": "ProjectHub",
+  "theme": "dark",
+  "archetype": "Electric & Neon / Developer Brutalism",
+  "typography": {
+    "headings": "Cabinet Grotesk",
+    "body": "IBM Plex Sans",
+    "mono": "JetBrains Mono",
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-black",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-bold",
+      "h3": "text-xl sm:text-2xl tracking-tight font-semibold",
+      "body": "text-base leading-relaxed",
+      "labels": "text-xs tracking-[0.2em] uppercase font-bold"
+    },
+    "rules": [
+      "NEVER use Inter, Roboto, Open Sans, or Lato for headings.",
+      "DO NOT use Space Grotesk.",
+      "Headlines > 32px MUST use tracking-tight or tracking-tighter.",
+      "Overlines and labels MUST be Uppercase + Tiny + Wide Spacing."
+    ]
+  },
+  "colors": {
+    "background": "#070709",
+    "surface": "#121216",
+    "surface_hover": "#1A1A24",
+    "border": "rgba(255, 255, 255, 0.1)",
+    "primary": "#00E5FF",
+    "secondary": "#FF007F",
+    "accent_success": "#00FF66",
+    "accent_warning": "#FFD700",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "rgba(255, 255, 255, 0.6)",
+    "rules": [
+      "NO pure black (#000000). Always use tinted greys (e.g. #070709).",
+      "FORBIDDEN_COLOR: #7351B7 (AI page), #1B93A4 (Teal green/blue).",
+      "NEVER use full-screen gradients.",
+      "Color is Function Only: 95% of UI should be monochrome, colors only for status/actions."
+    ]
+  },
+  "surfaces_and_materials": {
+    "header_nav": {
+      "style": "Crystal Glass",
+      "classes": "bg-black/60 backdrop-blur-xl border-b border-white/10 z-50",
+      "rule": "NEVER use a fully transparent header over hero images or content."
+    },
+    "cards_widgets": {
+      "style": "Technical Grid / Flat",
+      "classes": "bg-[#121216] border border-white/10 rounded-none md:rounded-sm shadow-none",
+      "hover": "hover:-translate-y-1 hover:border-white/30 transition-transform transition-colors duration-200"
+    },
+    "modals_dropdowns": {
+      "style": "Solid + High Contrast",
+      "classes": "bg-[#0A0A0A] border border-white/20 shadow-2xl",
+      "rule": "NEVER use transparent backgrounds for dropdowns or modals."
+    }
+  },
+  "layouts_and_grids": {
+    "marketing_landing": "Asymmetric Bento Grid (grid-cols-1 md:grid-cols-8 lg:grid-cols-12, wide gaps).",
+    "dashboard": "High Density Grid (grid-cols-1 md:grid-cols-3 lg:grid-cols-4, tight gaps).",
+    "timeline_view": "Single-column structural layout with left-aligned sticky dates and connecting vertical lines (border-l).",
+    "spacing_system": "Use generous padding: p-6, p-8, p-12. Containers with borders MUST have internal padding.",
+    "rules": [
+      "Grid items MUST be direct children of grid containers.",
+      "Always start with mobile-first grid-cols-1."
+    ]
+  },
+  "components": {
+    "buttons": "Sharp corners (rounded-none or rounded-sm). Primary CTA uses primary color background with black text. Secondary uses transparent bg with border.",
+    "forms": "Shadcn UI (Input, Select, Form). Flat brutalist styling. Focus states must have higher contrast (ring-primary).",
+    "timeline_nodes": "Custom HTML/Tailwind. Use hollow circles for pending, solid colored circles for completed milestones.",
+    "icons": "Phosphor Icons (@phosphor-icons/react).",
+    "charts": "Shadcn charts (Recharts) with transparent backgrounds, using primary/accent colors for lines/bars."
+  },
+  "motion_and_interactions": {
+    "micro_interactions": "Apply transition-transform and transition-colors to all interactive elements. Avoid 'transition-all'.",
+    "hover_states": "ALWAYS explicitly set text color on hover (e.g. hover:bg-white hover:text-black).",
+    "loading": "Use ASCII loaders or subtle pulse animations instead of generic spinners."
+  },
+  "visual_enhancers": {
+    "textures": "Add subtle grain/noise overlays to deep background sections to kill digital flatness.",
+    "borders": "Grid borders pattern for features: expose the skeleton by using border-r border-b on grid items.",
+    "3d_libraries": "Not strictly required, but if used for project map, use React Force Graph 3D for neural-network style project connections."
+  },
+  "image_urls": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/5496464/pexels-photo-5496464.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Hands typing code in a dark room - use for landing page hero."
+    },
+    "project_network": {
+      "url": "https://images.pexels.com/photos/30766684/pexels-photo-30766684.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "3D abstract geometric structure - use for 'Discover Projects' or AI recommendations background."
+    },
+    "default_project_cover": {
+      "url": "https://images.unsplash.com/photo-1638864616275-9f0b291a2eb6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGdlb21ldHJ5JTIwZGFyayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzg1MTQ0MzU4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Subtle dark geometric background for projects without a cover image."
+    }
+  },
+  "accessibility": {
+    "contrast": "Maintain 4.5:1 for text below 18px. Use text-shadow if placing text over images.",
+    "focus": "Clear focus rings on all interactive elements.",
+    "motion": "Respect prefers-reduced-motion."
+  },
+  "general_ui_ux_guidelines": [
+    "All interactive and key informational elements MUST include a data-testid attribute (e.g. data-testid='create-project-btn').",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "DO NOT center align the app container (.App { text-align: center; } is banned).",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects.",
+    "Use sonner for toast notifications.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap."
+  ],
+  "instructions_to_main_agent": [
+    "Execute `yarn add @phosphor-icons/react`.",
+    "Apply `data-testid` to all interactive components.",
+    "Ensure all components are `.js` or `.jsx`, not `.tsx`. Ensure Shadcn components are added as JS variants.",
+    "Use custom HTML/Tailwind for marketing layout and Shadcn for complex logic (forms, modals).",
+    "Use Sonner for toasts.",
+    "DO NOT use generic centered layouts or simplistic gradients.",
+    "Follow standard grid layouts and override default stretch with align-items: start where needed."
+  ]
+}

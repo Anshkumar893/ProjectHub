@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { MagnifyingGlass, Funnel } from '@phosphor-icons/react';
 import Header from '../components/Header';
@@ -28,11 +28,7 @@ const Explore = () => {
   const [statusFilter, setStatusFilter] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
 
-  useEffect(() => {
-    loadProjects();
-  }, [statusFilter, categoryFilter]);
-
-  const loadProjects = async () => {
+  const loadProjects = useCallback(async () => {
     try {
       setLoading(true);
       const filters = {};
@@ -41,11 +37,15 @@ const Explore = () => {
       const data = await projectService.getProjects(filters);
       setProjects(data);
     } catch (error) {
-      console.error('Failed to load projects:', error);
+      // Silent fail - empty state will render
     } finally {
       setLoading(false);
     }
-  };
+  }, [statusFilter, categoryFilter]);
+
+  useEffect(() => {
+    loadProjects();
+  }, [loadProjects]);
 
   const filteredProjects = projects.filter((project) => {
     if (!searchQuery) return true;

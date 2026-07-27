@@ -21,7 +21,6 @@ const AuthCallback = () => {
         const sessionId = params.get('session_id');
 
         if (!sessionId) {
-          console.error('No session_id found');
           navigate('/login');
           return;
         }
@@ -33,7 +32,6 @@ const AuthCallback = () => {
         // Navigate to dashboard with user data
         navigate('/dashboard', { replace: true, state: { user: data.user } });
       } catch (error) {
-        console.error('Auth callback error:', error);
         navigate('/login');
       }
     };

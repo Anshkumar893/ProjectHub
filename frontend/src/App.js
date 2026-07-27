@@ -11,6 +11,14 @@ import CreateProject from './pages/CreateProject';
 import ProjectDetail from './pages/ProjectDetail';
 import Explore from './pages/Explore';
 
+const TOAST_OPTIONS = {
+  style: {
+    background: '#121216',
+    color: '#fff',
+    border: '1px solid rgba(255, 255, 255, 0.1)',
+  },
+};
+
 // Router component to handle auth callback detection
 function AppRouter() {
   const location = useLocation();
@@ -65,16 +73,7 @@ function App() {
       <BrowserRouter>
         <AuthProvider>
           <AppRouter />
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              style: {
-                background: '#121216',
-                color: '#fff',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
-              },
-            }}
-          />
+          <Toaster position="top-right" toastOptions={TOAST_OPTIONS} />
         </AuthProvider>
       </BrowserRouter>
     </div>

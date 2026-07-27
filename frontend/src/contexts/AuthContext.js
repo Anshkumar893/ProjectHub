@@ -49,7 +49,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await authService.logout();
     } catch (error) {
-      console.error('Logout error:', error);
+      // Server logout failed; still clear local state
     } finally {
       setUser(null);
       setIsAuthenticated(false);

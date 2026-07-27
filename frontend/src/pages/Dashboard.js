@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Rocket, BookmarkSimple, Bell } from '@phosphor-icons/react';
 import { useAuth } from '../contexts/AuthContext';
@@ -12,21 +12,21 @@ const Dashboard = () => {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all'); // all, following, my-projects
 
-  useEffect(() => {
-    loadProjects();
-  }, [filter]);
-
-  const loadProjects = async () => {
+  const loadProjects = useCallback(async () => {
     try {
       setLoading(true);
       const data = await projectService.getProjects();
       setProjects(data);
     } catch (error) {
-      console.error('Failed to load projects:', error);
+      // Silent fail - empty state will render
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadProjects();
+  }, [filter, loadProjects]);
 
   return (
     <div className="min-h-screen bg-[#070709]">

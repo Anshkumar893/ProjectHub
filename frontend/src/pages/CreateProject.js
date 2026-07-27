@@ -58,7 +58,6 @@ const CreateProject = () => {
       handleChange('short_description', result.summary);
       toast.success('AI summary generated!');
     } catch (error) {
-      console.error('Failed to generate summary:', error);
       toast.error('Failed to generate summary');
     } finally {
       setGeneratingSummary(false);
@@ -86,7 +85,6 @@ const CreateProject = () => {
       toast.success('Project created successfully!');
       navigate(`/projects/${newProject.project_id}`);
     } catch (error) {
-      console.error('Failed to create project:', error);
       toast.error('Failed to create project');
     } finally {
       setLoading(false);

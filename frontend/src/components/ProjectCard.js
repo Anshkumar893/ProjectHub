@@ -68,9 +68,9 @@ const ProjectCard = ({ project }) => {
         {/* Tech Stack */}
         {project.technology_stack && project.technology_stack.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-4">
-            {project.technology_stack.slice(0, 3).map((tech, index) => (
+            {project.technology_stack.slice(0, 3).map((tech) => (
               <span
-                key={index}
+                key={tech}
                 className="px-2 py-1 bg-white/5 border border-white/10 text-xs text-white/70 rounded-sm"
               >
                 {tech}

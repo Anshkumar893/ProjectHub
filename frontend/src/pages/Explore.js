@@ -32,8 +32,8 @@ const Explore = () => {
     try {
       setLoading(true);
       const filters = {};
-      if (statusFilter) filters.status = statusFilter;
-      if (categoryFilter) filters.category = categoryFilter;
+      if (statusFilter && statusFilter !== 'all') filters.status = statusFilter;
+      if (categoryFilter && categoryFilter !== 'all') filters.category = categoryFilter;
       const data = await projectService.getProjects(filters);
       setProjects(data);
     } catch (error) {

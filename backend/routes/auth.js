@@ -101,10 +101,22 @@ router.get('/me', requireAuth, async (req, res) => {
 
 /**
  * POST /api/auth/logout
- * Logout user
+ * Logout user - delete session from DB and clear cookie
  */
 router.post('/logout', requireAuth, async (req, res) => {
   try {
+    // Extract session token to delete the specific session
+    let sessionToken = null;
+    if (req.cookies?.session_token) {
+      sessionToken = req.cookies.session_token;
+    } else if (req.headers.authorization?.startsWith('Bearer ')) {
+      sessionToken = req.headers.authorization.replace('Bearer ', '');
+    }
+
+    if (sessionToken) {
+      await UserSession.deleteOne({ session_token: sessionToken });
+    }
+
     res.clearCookie('session_token', {
       path: '/',
       sameSite: 'none',
@@ -112,7 +124,6 @@ router.post('/logout', requireAuth, async (req, res) => {
     });
     return res.json({ message: 'Logged out successfully' });
   } catch (error) {
-    console.error('Logout error:', error);
     return res.status(500).json({ success: false, message: 'Logout failed' });
   }
 });

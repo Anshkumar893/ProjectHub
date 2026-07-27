@@ -207,11 +207,17 @@ const ProjectDetail = () => {
 
               {project.owner && (
                 <div className="flex items-center gap-3 mb-6">
-                  <img
-                    src={project.owner.picture || 'https://via.placeholder.com/40'}
-                    alt={project.owner.name}
-                    className="w-10 h-10 rounded-full border-2 border-white/20"
-                  />
+                  {project.owner.picture ? (
+                    <img
+                      src={project.owner.picture}
+                      alt={project.owner.name}
+                      className="w-10 h-10 rounded-full border-2 border-white/20 object-cover"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-full border-2 border-white/20 bg-[#00E5FF] flex items-center justify-center text-black font-bold">
+                      {project.owner.name?.charAt(0) || 'U'}
+                    </div>
+                  )}
                   <div>
                     <Link
                       to={`/profile/${project.owner.user_id}`}

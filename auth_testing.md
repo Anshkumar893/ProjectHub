@@ -56,7 +56,7 @@ curl -X POST "https://hub-dev.preview.emergentagent.com/api/projects" \
     "full_description": "This is a test project to verify all features work correctly",
     "technology_stack": ["React", "FastAPI", "MongoDB"],
     "category": "Web App",
-    "status": "DEVELOPMENT",
+    "status": "BACKEND",
     "tags": ["test", "mvp"]
   }'
 ```
